@@ -1,0 +1,14 @@
+sql
+every word in resume
+interview - 1
+(hackerrank link , intro , OOPS, coding question - array, coding question - python - string, theoretical os dbms sql
+
+interview - 2 (25)
+(projects skills achievements - AI/ML)
+cross questions
+
+managerial (12)
+puzzle problem, scenario based questions , Basic HR questions
+
+HR (8)
+normal questions

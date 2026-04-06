@@ -1,0 +1,8 @@
+mkdir C:\WSL\Ubuntu22-Second
+wsl --import Ubuntu-22.04-Second C:\WSL\Ubuntu22-Second C:\Users\JAkula\Downloads\ubuntu-22.04-server-cloudimg-amd64-root.tar.xz
+wsl -d Ubuntu-22.04-Second
+adduser yourname
+usermod -aG sudo yourname
+su - yourname
+wsl -d Ubuntu-22.04-Second -u yourname
+wsl --setdefaultuser yourname --distribution Ubuntu-22.04-Second

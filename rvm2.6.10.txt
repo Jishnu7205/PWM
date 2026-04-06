@@ -1,0 +1,22 @@
+
+# 0) Make sure RVM recipes and build deps are fresh
+rvm get stable --autolibs=enable
+rvm reload
+
+sudo apt update
+sudo apt install -y build-essential autoconf bison libreadline-dev zlib1g-dev \
+  libyaml-dev libffi-dev libgdbm-dev libdb-dev libncurses5-dev libsqlite3-dev \
+  pkg-config libssl-dev
+
+# 1) Build OpenSSL 1.1 inside RVM’s sandbox
+rvm pkg install openssl
+
+# 2) Clean any partial Ruby 2.6.10 build
+rvm remove 2.6.10
+rm -rf ~/.rvm/src/ruby-2.6.10
+
+# 3) Tell Ruby's configure where to find that OpenSSL
+export RUBY_CONFIGURE_OPTS="--with-openssl-dir=$HOME/.rvm/usr"
+
+# 4) Reinstall Ruby 2.6.10 linking to that OpenSSL (no precompiled binary)
+rvm install 2.6.10 --disable-binary --with-openssl-dir=$HOME/.rvm/usr
